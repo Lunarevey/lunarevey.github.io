@@ -110,3 +110,7 @@ exitButton.addEventListener("click", async () => {
     statusMessage.textContent =
         "Complete both steps to continue.";
 });
+startGameButton.addEventListener("click", () => {
+    mainMenu.classList.add("hidden");
+    gameScene.classList.remove("hidden");
+});
