@@ -4,9 +4,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
+    <meta name="theme-color" content="#111722">
+
+    <title>Lunarevey</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
+
+    <main class="welcome-screen">
+
+        <div class="welcome-content">
+
+            <h1>Lunarevey</h1>
+            <p class="subtitle">YOUR SPACE BEGINS HERE</p>
+
+            <div class="divider"></div>
+
+            <h2>Welcome</h2>
+
+            <p class="description">
+                Choose how you'd like to experience the website.
+            </p>
+
+            <div class="controls">
+
+                <button id="rotateButton" class="control-button">
+                    <span>⟳</span>
+                    <strong>Rotate screen</strong>
+                    <small>Switch between portrait and landscape.</small>
+                </button>
+
+                <button id="fullscreenButton" class="control-button">
+                    <span>⛶</span>
+                    <strong>Enter fullscreen</strong>
+                    <small>Enjoy an immersive experience.</small>
+                </button>
+
+            </div>
+
+            <p id="statusMessage" aria-live="polite">
+                You can change these settings later.
+            </p>
+
+        </div>
+
+    </main>
+
+    <script src="js/script.js"></script>
 
 </body>
 </html>
