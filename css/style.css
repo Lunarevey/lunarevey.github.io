@@ -167,3 +167,29 @@ h2 {
         max-width: 500px;
     }
 }
+/* GAME SCENE */
+
+#gameScene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    background-image: url("../assets/images/backgrounds/victorian-street-morning.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+#roseSprite {
+    position: absolute;
+    height: 85%;
+    max-width: 45%;
+    object-fit: contain;
+
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
