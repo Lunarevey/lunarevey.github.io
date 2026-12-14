@@ -8,17 +8,31 @@
 body {
     font-family: Arial, sans-serif;
     background: #111722;
-    color: #ffffff;
-    min-height: 100vh;
+    color: white;
 }
 
-.welcome-screen {
+#gameContainer {
+    width: 100%;
     min-height: 100vh;
+    min-height: 100dvh;
+    background: #111722;
+}
+
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 24px;
 }
+
+.hidden {
+    display: none !important;
+}
+
+/* WELCOME SCREEN */
 
 .welcome-content {
     width: 100%;
@@ -38,10 +52,11 @@ h1 {
     margin-top: 10px;
 }
 
-.divider {
+.divider,
+.menu-divider {
     height: 1px;
     background: #354052;
-    margin: 35px 0;
+    margin: 30px 0;
 }
 
 h2 {
@@ -51,7 +66,7 @@ h2 {
 
 .description {
     color: #aab5c8;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
     line-height: 1.6;
 }
 
@@ -63,7 +78,7 @@ h2 {
 
 .control-button {
     width: 100%;
-    padding: 22px;
+    padding: 20px;
     border: 1px solid #354052;
     border-radius: 14px;
     background: #202c3d;
@@ -73,7 +88,6 @@ h2 {
     align-items: center;
     gap: 10px;
     cursor: pointer;
-    font-size: 16px;
 }
 
 .control-button span {
@@ -82,16 +96,74 @@ h2 {
 
 .control-button small {
     color: #aab5c8;
-    font-size: 12px;
-}
-
-.control-button:active {
-    background: #354963;
 }
 
 #statusMessage {
     color: #91a1b8;
     font-size: 12px;
-    margin-top: 25px;
+    margin-top: 22px;
     line-height: 1.6;
+}
+
+/* MAIN MENU */
+
+#mainMenu {
+    background: #111722;
+}
+
+.menu-content {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.game-title {
+    font-size: clamp(30px, 6vw, 55px);
+    letter-spacing: 6px;
+}
+
+.menu-divider {
+    margin: 35px auto;
+    max-width: 300px;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 330px;
+    margin: auto;
+}
+
+.menu-button {
+    width: 100%;
+    padding: 17px;
+    background: #202c3d;
+    color: white;
+    border: 1px solid #354052;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.menu-button:active {
+    background: #354963;
+}
+
+.exit-button {
+    margin-top: 15px;
+    border-color: #72515a;
+}
+
+@media (orientation: landscape) {
+    .menu-content {
+        max-width: 650px;
+    }
+
+    .menu-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 500px;
+    }
 }
