@@ -66,9 +66,13 @@
 
                 <nav class="menu-buttons">
 
-                    <button id="startGameButton" class="menu-button">
-    Start Game
-</button>
+                    <button
+                        id="startGameButton"
+                        class="menu-button"
+                        onclick="alert('THE BUTTON WORKS!')"
+                    >
+                        Start Game
+                    </button>
 
                     <button class="menu-button">
                         Continue
@@ -88,13 +92,19 @@
 
         </section>
 
-<section id="gameScene" class="hidden">
-    <img
-        id="roseSprite"
-        src="assets/images/characters/rose-neutral.png"
-        alt="Rose"
-    >
-</section>
+
+        <!-- GAME SCENE -->
+
+        <section id="gameScene" class="hidden">
+
+            <img
+                id="roseSprite"
+                src="assets/images/characters/rose-neutral.png"
+                alt="Rose"
+            >
+
+        </section>
+
     </main>
 
     <script src="js/script.js"></script>
