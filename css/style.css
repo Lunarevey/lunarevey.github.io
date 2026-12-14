@@ -1,0 +1,97 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111722;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.welcome-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 38px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #91a1b8;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+.divider {
+    height: 1px;
+    background: #354052;
+    margin: 35px 0;
+}
+
+h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #aab5c8;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.control-button {
+    width: 100%;
+    padding: 22px;
+    border: 1px solid #354052;
+    border-radius: 14px;
+    background: #202c3d;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.control-button span {
+    font-size: 28px;
+}
+
+.control-button small {
+    color: #aab5c8;
+    font-size: 12px;
+}
+
+.control-button:active {
+    background: #354963;
+}
+
+#statusMessage {
+    color: #91a1b8;
+    font-size: 12px;
+    margin-top: 25px;
+    line-height: 1.6;
+}
