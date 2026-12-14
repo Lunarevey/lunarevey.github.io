@@ -6,6 +6,7 @@ const exitButton = document.getElementById("exitButton");
 const welcomeScreen = document.getElementById("welcomeScreen");
 const mainMenu = document.getElementById("mainMenu");
 const statusMessage = document.getElementById("statusMessage");
+
 const startGameButton = document.getElementById("startGameButton");
 const gameScene = document.getElementById("gameScene");
 
@@ -42,13 +43,13 @@ fullscreenButton.addEventListener("click", async () => {
     } catch (error) {
         statusMessage.textContent =
             "Fullscreen could not be activated. Try Chrome.";
+        console.error(error);
     }
 });
 
 // ROTATE TO LANDSCAPE
 
 rotateButton.addEventListener("click", async () => {
-
     if (!fullscreenReady || !document.fullscreenElement) {
         statusMessage.textContent =
             "Please enter fullscreen first!";
@@ -75,13 +76,26 @@ rotateButton.addEventListener("click", async () => {
     } catch (error) {
         statusMessage.textContent =
             "Rotation could not be locked. Try Chrome with automatic rotation enabled.";
+        console.error(error);
     }
 });
 
-// EXIT GAME MENU
+// START GAME
+
+if (startGameButton && gameScene) {
+    startGameButton.addEventListener("click", () => {
+        mainMenu.classList.add("hidden");
+        gameScene.classList.remove("hidden");
+
+        console.log("Game scene opened!");
+    });
+} else {
+    console.error("Start Game button or game scene is missing!");
+}
+
+// EXIT
 
 exitButton.addEventListener("click", async () => {
-
     try {
         if (screen.orientation?.unlock) {
             screen.orientation.unlock();
@@ -92,12 +106,13 @@ exitButton.addEventListener("click", async () => {
         }
 
     } catch (error) {
-        console.log("Exit error:", error);
+        console.error("Exit error:", error);
     }
 
     rotationReady = false;
     fullscreenReady = false;
 
+    gameScene.classList.add("hidden");
     mainMenu.classList.add("hidden");
     welcomeScreen.classList.remove("hidden");
 
@@ -109,8 +124,4 @@ exitButton.addEventListener("click", async () => {
 
     statusMessage.textContent =
         "Complete both steps to continue.";
-});
-startGameButton.addEventListener("click", () => {
-    mainMenu.classList.add("hidden");
-    gameScene.classList.remove("hidden");
 });
