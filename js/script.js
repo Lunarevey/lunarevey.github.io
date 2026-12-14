@@ -1,54 +1,110 @@
 
-const rotateButton = document.getElementById("rotateButton");
 const fullscreenButton = document.getElementById("fullscreenButton");
+const rotateButton = document.getElementById("rotateButton");
+const exitButton = document.getElementById("exitButton");
+
+const welcomeScreen = document.getElementById("welcomeScreen");
+const mainMenu = document.getElementById("mainMenu");
 const statusMessage = document.getElementById("statusMessage");
 
-// FULLSCREEN
+let fullscreenReady = false;
+let rotationReady = false;
+
+// CHECK IF BOTH REQUIREMENTS ARE COMPLETE
+
+function checkReady() {
+    if (fullscreenReady && rotationReady) {
+        welcomeScreen.classList.add("hidden");
+        mainMenu.classList.remove("hidden");
+    }
+}
+
+// ENTER FULLSCREEN
 
 fullscreenButton.addEventListener("click", async () => {
     try {
         if (!document.fullscreenElement) {
             await document.documentElement.requestFullscreen();
-        } else {
-            await document.exitFullscreen();
         }
+
+        fullscreenReady = true;
+
+        fullscreenButton.querySelector("strong").textContent =
+            "Fullscreen enabled ✓";
+
+        statusMessage.textContent =
+            "Fullscreen enabled! Now rotate your screen.";
+
+        checkReady();
+
     } catch (error) {
         statusMessage.textContent =
-            "Fullscreen is not supported by this browser.";
+            "Fullscreen could not be activated. Try Chrome.";
     }
 });
 
-// Update the fullscreen button
-
-document.addEventListener("fullscreenchange", () => {
-    fullscreenButton.querySelector("strong").textContent =
-        document.fullscreenElement
-            ? "Exit fullscreen"
-            : "Enter fullscreen";
-});
-
-// SCREEN ROTATION
+// ROTATE TO LANDSCAPE
 
 rotateButton.addEventListener("click", async () => {
-    if (!screen.orientation?.lock) {
+
+    if (!fullscreenReady || !document.fullscreenElement) {
         statusMessage.textContent =
-            "Your browser does not support screen rotation locking.";
+            "Please enter fullscreen first!";
         return;
     }
 
-    const current = screen.orientation.type;
-
-    const nextOrientation = current.startsWith("landscape")
-        ? "portrait"
-        : "landscape";
-
     try {
-        await screen.orientation.lock(nextOrientation);
+        if (!screen.orientation?.lock) {
+            throw new Error("Rotation not supported");
+        }
+
+        await screen.orientation.lock("landscape");
+
+        rotationReady = true;
+
+        rotateButton.querySelector("strong").textContent =
+            "Landscape enabled ✓";
 
         statusMessage.textContent =
-            "Screen orientation changed successfully!";
+            "Everything is ready! Welcome!";
+
+        checkReady();
+
     } catch (error) {
         statusMessage.textContent =
-            "Please enter fullscreen first, then try rotating again. Your browser may restrict screen rotation.";
+            "Rotation could not be locked. Try Chrome with automatic rotation enabled.";
     }
+});
+
+// EXIT GAME MENU
+
+exitButton.addEventListener("click", async () => {
+
+    try {
+        if (screen.orientation?.unlock) {
+            screen.orientation.unlock();
+        }
+
+        if (document.fullscreenElement) {
+            await document.exitFullscreen();
+        }
+
+    } catch (error) {
+        console.log("Exit error:", error);
+    }
+
+    rotationReady = false;
+    fullscreenReady = false;
+
+    mainMenu.classList.add("hidden");
+    welcomeScreen.classList.remove("hidden");
+
+    fullscreenButton.querySelector("strong").textContent =
+        "Enter fullscreen";
+
+    rotateButton.querySelector("strong").textContent =
+        "Rotate screen";
+
+    statusMessage.textContent =
+        "Complete both steps to continue.";
 });
