@@ -6,6 +6,8 @@ const exitButton = document.getElementById("exitButton");
 const welcomeScreen = document.getElementById("welcomeScreen");
 const mainMenu = document.getElementById("mainMenu");
 const statusMessage = document.getElementById("statusMessage");
+const startGameButton = document.getElementById("startGameButton");
+const gameScene = document.getElementById("gameScene");
 
 let fullscreenReady = false;
 let rotationReady = false;
