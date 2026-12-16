@@ -11,12 +11,13 @@ const gameScene = document.getElementById("gameScene");
 
 const statusMessage = document.getElementById("statusMessage");
 const startGameButton = document.getElementById("startGameButton");
+const gameExitButton = document.getElementById("gameExitButton");
 
 let fullscreenReady = false;
 let rotationReady = false;
 
 
-// CHECK IF THE WELCOME SCREEN IS COMPLETE
+// CHECK IF WELCOME SCREEN IS COMPLETE
 
 function checkReady() {
     if (fullscreenReady && rotationReady) {
@@ -47,6 +48,7 @@ fullscreenButton.addEventListener("click", async () => {
     } catch (error) {
         statusMessage.textContent =
             "Fullscreen could not be activated. Try Chrome.";
+
         console.error("Fullscreen error:", error);
     }
 });
@@ -93,13 +95,15 @@ startGameButton.addEventListener("click", () => {
     mainMenu.classList.add("hidden");
     gameScene.classList.remove("hidden");
 });
+
+
 // RETURN TO MAIN MENU
-const gameExitButton = document.getElementById("gameExitButton");
 
 gameExitButton.addEventListener("click", () => {
     gameScene.classList.add("hidden");
     mainMenu.classList.remove("hidden");
 });
+
 
 // EXIT GAME
 
