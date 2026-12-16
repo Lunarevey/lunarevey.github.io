@@ -1,14 +1,23 @@
 
+/* GENERAL SETTINGS */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #111722;
     color: white;
+    overflow-x: hidden;
 }
 
 #gameContainer {
@@ -156,6 +165,43 @@ h2 {
     border-color: #72515a;
 }
 
+/* GAME SCENE */
+
+#gameScene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    background-color: #c9b4a3;
+    background-image: url("../assets/images/backgrounds/victorian-street-morning.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+/* ROSE SPRITE */
+
+#roseSprite {
+    position: absolute;
+
+    height: 88%;
+    width: auto;
+    max-width: 55%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: bottom center;
+
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* LANDSCAPE SCREEN */
+
 @media (orientation: landscape) {
     .menu-content {
         max-width: 650px;
@@ -166,30 +212,9 @@ h2 {
         grid-template-columns: 1fr 1fr;
         max-width: 500px;
     }
-}
-/* GAME SCENE */
 
-#gameScene {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-
-    background-image: url("../assets/images/backgrounds/victorian-street-morning.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    overflow: hidden;
-}
-
-#roseSprite {
-    position: absolute;
-    height: 85%;
-    max-width: 45%;
-    object-fit: contain;
-
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
+    #roseSprite {
+        height: 90%;
+        max-width: 45%;
+    }
 }
