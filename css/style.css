@@ -219,3 +219,36 @@ h2 {
         max-width: 45%;
     }
 }
+
+/* GAME EXIT BUTTON */
+
+.game-exit-button {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 10;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(25, 25, 30, 0.65);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+.game-exit-button:active {
+    background: rgba(120, 60, 60, 0.85);
+    transform: scale(0.92);
+}
+
