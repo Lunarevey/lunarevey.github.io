@@ -203,6 +203,7 @@ h2 {
 /* LANDSCAPE SCREEN */
 
 @media (orientation: landscape) {
+
     .menu-content {
         max-width: 650px;
     }
