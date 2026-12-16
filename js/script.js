@@ -1,19 +1,22 @@
 
+// GET HTML ELEMENTS
+
 const fullscreenButton = document.getElementById("fullscreenButton");
 const rotateButton = document.getElementById("rotateButton");
 const exitButton = document.getElementById("exitButton");
 
 const welcomeScreen = document.getElementById("welcomeScreen");
 const mainMenu = document.getElementById("mainMenu");
-const statusMessage = document.getElementById("statusMessage");
-
-const startGameButton = document.getElementById("startGameButton");
 const gameScene = document.getElementById("gameScene");
+
+const statusMessage = document.getElementById("statusMessage");
+const startGameButton = document.getElementById("startGameButton");
 
 let fullscreenReady = false;
 let rotationReady = false;
 
-// CHECK IF BOTH REQUIREMENTS ARE COMPLETE
+
+// CHECK IF THE WELCOME SCREEN IS COMPLETE
 
 function checkReady() {
     if (fullscreenReady && rotationReady) {
@@ -21,6 +24,7 @@ function checkReady() {
         mainMenu.classList.remove("hidden");
     }
 }
+
 
 // ENTER FULLSCREEN
 
@@ -43,9 +47,10 @@ fullscreenButton.addEventListener("click", async () => {
     } catch (error) {
         statusMessage.textContent =
             "Fullscreen could not be activated. Try Chrome.";
-        console.error(error);
+        console.error("Fullscreen error:", error);
     }
 });
+
 
 // ROTATE TO LANDSCAPE
 
@@ -58,7 +63,7 @@ rotateButton.addEventListener("click", async () => {
 
     try {
         if (!screen.orientation?.lock) {
-            throw new Error("Rotation not supported");
+            throw new Error("Rotation locking is not supported.");
         }
 
         await screen.orientation.lock("landscape");
@@ -75,25 +80,22 @@ rotateButton.addEventListener("click", async () => {
 
     } catch (error) {
         statusMessage.textContent =
-            "Rotation could not be locked. Try Chrome with automatic rotation enabled.";
-        console.error(error);
+            "Could not lock rotation. Please enable automatic rotation and turn your phone sideways.";
+
+        console.error("Rotation error:", error);
     }
 });
 
+
 // START GAME
 
-if (startGameButton && gameScene) {
-    startGameButton.addEventListener("click", () => {
-        mainMenu.classList.add("hidden");
-        gameScene.classList.remove("hidden");
+startGameButton.addEventListener("click", () => {
+    mainMenu.classList.add("hidden");
+    gameScene.classList.remove("hidden");
+});
 
-        console.log("Game scene opened!");
-    });
-} else {
-    console.error("Start Game button or game scene is missing!");
-}
 
-// EXIT
+// EXIT GAME
 
 exitButton.addEventListener("click", async () => {
     try {
@@ -109,8 +111,8 @@ exitButton.addEventListener("click", async () => {
         console.error("Exit error:", error);
     }
 
-    rotationReady = false;
     fullscreenReady = false;
+    rotationReady = false;
 
     gameScene.classList.add("hidden");
     mainMenu.classList.add("hidden");
