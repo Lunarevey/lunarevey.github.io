@@ -93,7 +93,13 @@ startGameButton.addEventListener("click", () => {
     mainMenu.classList.add("hidden");
     gameScene.classList.remove("hidden");
 });
+// RETURN TO MAIN MENU
+const gameExitButton = document.getElementById("gameExitButton");
 
+gameExitButton.addEventListener("click", () => {
+    gameScene.classList.add("hidden");
+    mainMenu.classList.remove("hidden");
+});
 
 // EXIT GAME
 
