@@ -185,50 +185,61 @@ h2 {
 
 #roseSprite {
     position: absolute;
+
     height: 88%;
     width: auto;
     max-width: 55%;
     max-height: 100%;
+
     object-fit: contain;
     object-position: bottom center;
+
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
+
+    pointer-events: none;
 }
 
 /* GAME EXIT BUTTON */
 
 .game-exit-button {
     position: absolute;
-    top: 18px;
-    right: 18px;
-    z-index: 10;
+    top: 22px;
+    right: 22px;
+    z-index: 999;
 
-    width: 42px;
-    height: 42px;
+    width: 58px;
+    height: 58px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: rgba(25, 25, 30, 0.75);
-    color: white;
+    background: #79543b;
+    color: #ffffff;
 
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 8px;
+    border: 2px solid #c5a17c;
+    border-radius: 10px;
 
-    font-size: 20px;
+    font-size: 28px;
+    font-weight: bold;
+
     cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .game-exit-button:active {
-    background: rgba(120, 60, 60, 0.9);
-    transform: scale(0.92);
+    background: #533824;
+    transform: scale(0.94);
 }
 
 /* LANDSCAPE SCREEN */
 
 @media (orientation: landscape) {
+
     .menu-content {
         max-width: 650px;
     }
