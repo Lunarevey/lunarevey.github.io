@@ -1,9 +1,0 @@
-@font-face {
-    font-family: "Kingstone";
-    src: url("../fonts/KingstoneDemoRegular-G3n5G.ttf");
-}
-
-@font-face {
-    font-family: "BlackBird";
-    src: url("../fonts/BlackBirdDemoRegular-8MA8g.ttf");
-}
