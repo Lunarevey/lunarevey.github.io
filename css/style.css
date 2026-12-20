@@ -173,19 +173,19 @@ h2 {
     height: 100dvh;
 
     background-color: #c9b4a3;
-    background-image: url("https://lunarevey.github.io/assets/images/backgrounds/victorian-house-morning.png");
+    background-image: url("../assets/images/backgrounds/victorian-house-morning.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 
     overflow: hidden;
+    isolation: isolate;
 }
 
 /* ROSE SPRITE */
 
 #roseSprite {
     position: absolute;
-
     height: 88%;
     width: auto;
     max-width: 55%;
@@ -199,31 +199,50 @@ h2 {
     transform: translateX(-50%);
 
     pointer-events: none;
+    z-index: 1;
 }
 
-.game-exit-button {
-    /* GAME EXIT BUTTON */
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    z-index: 9999;
+/* GAME EXIT BUTTON */
 
-    width: 36px;
-    height: 36px;
+#gameExitButton {
+    position: absolute !important;
+
+    top: 10px !important;
+    left: 10px !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    width: 32px !important;
+    height: 32px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: #79543b;
-    color: white;
-    border: 2px solid #c5a17c;
-    border-radius: 0;
+    background: #79543b !important;
+    color: #ffffff !important;
 
-    font-size: 20px;
+    border: 1px solid #c5a17c !important;
+    border-radius: 0 !important;
+
+    font-family: Arial, sans-serif;
+    font-size: 17px !important;
     font-weight: bold;
+    line-height: 1;
+
+    z-index: 9999 !important;
     cursor: pointer;
+    pointer-events: auto !important;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#gameExitButton:active {
+    background: #533824 !important;
+    transform: scale(0.95);
 }
 
 /* LANDSCAPE SCREEN */
