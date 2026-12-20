@@ -40,6 +40,7 @@ body {
     display: none !important;
 }
 
+
 /* WELCOME SCREEN */
 
 .welcome-content {
@@ -113,6 +114,7 @@ h2 {
     line-height: 1.6;
 }
 
+
 /* MAIN MENU */
 
 #mainMenu {
@@ -164,6 +166,7 @@ h2 {
     border-color: #72515a;
 }
 
+
 /* GAME SCENE */
 
 #gameScene {
@@ -173,14 +176,18 @@ h2 {
     height: 100dvh;
 
     background-color: #c9b4a3;
-    background-image: url("../assets/images/backgrounds/victorian-house-morning.png");
+    background-image:
+        url("../assets/images/backgrounds/victorian-house-morning.png");
+
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 
     overflow: hidden;
     isolation: isolate;
+    cursor: pointer;
 }
+
 
 /* ROSE SPRITE */
 
@@ -202,48 +209,122 @@ h2 {
     z-index: 1;
 }
 
+
 /* GAME EXIT BUTTON */
 
 #gameExitButton {
-    position: absolute !important;
+    position: absolute;
 
-    top: 10px !important;
-    left: 10px !important;
-    right: auto !important;
-    bottom: auto !important;
+    top: 10px;
+    left: 10px;
+    right: auto;
+    bottom: auto;
 
-    width: 32px !important;
-    height: 32px !important;
+    width: 32px;
+    height: 32px;
 
-    margin: 0 !important;
-    padding: 0 !important;
+    margin: 0;
+    padding: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: #79543b !important;
-    color: #ffffff !important;
+    background: #79543b;
+    color: #ffffff;
 
-    border: 1px solid #c5a17c !important;
-    border-radius: 0 !important;
+    border: 1px solid #c5a17c;
+    border-radius: 0;
 
     font-family: Arial, sans-serif;
-    font-size: 17px !important;
+    font-size: 17px;
     font-weight: bold;
     line-height: 1;
 
-    z-index: 9999 !important;
+    z-index: 9999;
     cursor: pointer;
-    pointer-events: auto !important;
     touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
 }
 
 #gameExitButton:active {
-    background: #533824 !important;
+    background: #533824;
     transform: scale(0.95);
 }
+
+
+/* DIALOGUE BOX */
+
+#dialogueBox {
+    position: absolute;
+    bottom: 3%;
+    left: 5%;
+
+    width: 90%;
+    height: 27%;
+
+    background: #fff8f1;
+    border: 2px solid #9b7887;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(45, 25, 40, 0.25);
+
+    z-index: 100;
+    pointer-events: none;
+}
+
+#dialogueBox.hidden {
+    display: none !important;
+}
+
+
+/* CHARACTER NAMEPLATE */
+
+#speakerName {
+    position: absolute;
+    top: -22px;
+    left: 4%;
+
+    width: auto;
+    min-width: 110px;
+    height: auto;
+    padding: 5px 20px;
+
+    background: #775366;
+    color: #fff8f1;
+
+    border: 1px solid #b99aaa;
+    border-radius: 7px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(16px, 2.8vw, 24px);
+    font-style: italic;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    text-align: center;
+    text-shadow: none;
+}
+
+
+/* DIALOGUE TEXT */
+
+#dialogueText {
+    position: absolute;
+    top: 22%;
+    left: 4%;
+
+    width: 92%;
+    height: 70%;
+
+    color: #392d38;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(15px, 2.7vw, 24px);
+    line-height: 1.4;
+
+    text-align: left;
+}
+
 
 /* LANDSCAPE SCREEN */
 
@@ -263,55 +344,4 @@ h2 {
         height: 90%;
         max-width: 45%;
     }
-}
-/* DIALOGUE BOX */
-
-#dialogueBox {
-    position: absolute;
-    bottom: 2%;
-    left: 5%;
-    width: 90%;
-    height: 32%;
-
-    background-image: url("../assets/images/ui/dialogue-box.png");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-
-    z-index: 10;
-    pointer-events: none;
-}
-
-#speakerName {
-    position: absolute;
-    top: 4%;
-    left: 7%;
-    width: 24%;
-
-    text-align: center;
-    color: white;
-    font-size: clamp(12px, 2vw, 22px);
-    font-weight: bold;
-}
-
-#dialogueText {
-    position: absolute;
-    top: 30%;
-    left: 6%;
-    width: 88%;
-    height: 60%;
-
-    color: #38291f;
-    font-size: clamp(14px, 2.5vw, 24px);
-    line-height: 1.4;
-}
-
-/* CHARACTER NAME */
-
-#speakerName {
-    font-family: Georgia, "Times New Roman", serif;
-    font-style: italic;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    color: #ffffff;
-    text-shadow: 1px 1px 2px #38291f;
 }
