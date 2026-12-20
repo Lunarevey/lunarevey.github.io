@@ -1,5 +1,5 @@
 
-// GET HTML ELEMENTS
+/* GET HTML ELEMENTS */
 
 const fullscreenButton = document.getElementById("fullscreenButton");
 const rotateButton = document.getElementById("rotateButton");
@@ -13,11 +13,40 @@ const statusMessage = document.getElementById("statusMessage");
 const startGameButton = document.getElementById("startGameButton");
 const gameExitButton = document.getElementById("gameExitButton");
 
+const dialogueBox = document.getElementById("dialogueBox");
+const speakerName = document.getElementById("speakerName");
+const dialogueText = document.getElementById("dialogueText");
+
 let fullscreenReady = false;
 let rotationReady = false;
+let dialogueIndex = 0;
 
 
-// CHECK IF WELCOME SCREEN IS COMPLETE
+/* DIALOGUE SCRIPT */
+
+const dialogue = [
+    {
+        type: "speech",
+        name: "Rose",
+        text: "Mr. Hawthorn! You're finally awake!"
+    },
+    {
+        type: "speech",
+        name: "Gregory",
+        text: "Must you announce it so loudly?"
+    },
+    {
+        type: "action"
+    },
+    {
+        type: "speech",
+        name: "Rose",
+        text: "But I have something important to tell you!"
+    }
+];
+
+
+/* CHECK WELCOME SCREEN */
 
 function checkReady() {
     if (fullscreenReady && rotationReady) {
@@ -27,7 +56,7 @@ function checkReady() {
 }
 
 
-// ENTER FULLSCREEN
+/* ENTER FULLSCREEN */
 
 fullscreenButton.addEventListener("click", async () => {
     try {
@@ -54,12 +83,13 @@ fullscreenButton.addEventListener("click", async () => {
 });
 
 
-// ROTATE TO LANDSCAPE
+/* ROTATE TO LANDSCAPE */
 
 rotateButton.addEventListener("click", async () => {
     if (!fullscreenReady || !document.fullscreenElement) {
         statusMessage.textContent =
             "Please enter fullscreen first!";
+
         return;
     }
 
@@ -89,23 +119,73 @@ rotateButton.addEventListener("click", async () => {
 });
 
 
-// START GAME
+/* RESET DIALOGUE */
+
+function resetDialogue() {
+    dialogueIndex = 0;
+
+    dialogueBox.classList.add("hidden");
+
+    speakerName.textContent = "";
+    dialogueText.textContent = "";
+}
+
+
+/* START GAME */
 
 startGameButton.addEventListener("click", () => {
+    resetDialogue();
+
     mainMenu.classList.add("hidden");
     gameScene.classList.remove("hidden");
 });
 
 
-// RETURN TO MAIN MENU
+/* DIALOGUE SYSTEM */
+
+gameScene.addEventListener("click", (event) => {
+
+    // Ignore clicks on the exit button
+    if (event.target.closest("#gameExitButton")) {
+        return;
+    }
+
+    // Hide dialogue when the scene ends
+    if (dialogueIndex >= dialogue.length) {
+        dialogueBox.classList.add("hidden");
+        return;
+    }
+
+    const current = dialogue[dialogueIndex];
+
+    // Show character dialogue
+    if (current.type === "speech") {
+        speakerName.textContent = current.name;
+        dialogueText.textContent = current.text;
+
+        dialogueBox.classList.remove("hidden");
+    }
+
+    // Hide dialogue during actions
+    else if (current.type === "action") {
+        dialogueBox.classList.add("hidden");
+    }
+
+    dialogueIndex++;
+});
+
+
+/* RETURN TO MAIN MENU */
 
 gameExitButton.addEventListener("click", () => {
+    resetDialogue();
+
     gameScene.classList.add("hidden");
     mainMenu.classList.remove("hidden");
 });
 
 
-// EXIT GAME
+/* EXIT GAME */
 
 exitButton.addEventListener("click", async () => {
     try {
@@ -123,6 +203,8 @@ exitButton.addEventListener("click", async () => {
 
     fullscreenReady = false;
     rotationReady = false;
+
+    resetDialogue();
 
     gameScene.classList.add("hidden");
     mainMenu.classList.add("hidden");
