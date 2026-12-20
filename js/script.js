@@ -1,5 +1,5 @@
 
-/* GET HTML ELEMENTS */
+// GET HTML ELEMENTS
 
 const fullscreenButton = document.getElementById("fullscreenButton");
 const rotateButton = document.getElementById("rotateButton");
@@ -22,31 +22,21 @@ let rotationReady = false;
 let dialogueIndex = 0;
 
 
-/* DIALOGUE SCRIPT */
+// DIALOGUE SCRIPT
 
 const dialogue = [
     {
-        type: "speech",
         name: "Rose",
-        text: "Mr. Hawthorn! You're finally awake!"
+        text: "Hewo there Mr/Mrs beta tester!"
     },
     {
-        type: "speech",
-        name: "Gregory",
-        text: "Must you announce it so loudly?"
-    },
-    {
-        type: "action"
-    },
-    {
-        type: "speech",
         name: "Rose",
-        text: "But I have something important to tell you!"
+        text: "we are still in the very first page of this website so don't worry!!!"
     }
 ];
 
 
-/* CHECK WELCOME SCREEN */
+// CHECK WELCOME SCREEN
 
 function checkReady() {
     if (fullscreenReady && rotationReady) {
@@ -56,7 +46,7 @@ function checkReady() {
 }
 
 
-/* ENTER FULLSCREEN */
+// ENTER FULLSCREEN
 
 fullscreenButton.addEventListener("click", async () => {
     try {
@@ -78,12 +68,12 @@ fullscreenButton.addEventListener("click", async () => {
         statusMessage.textContent =
             "Fullscreen could not be activated. Try Chrome.";
 
-        console.error("Fullscreen error:", error);
+        console.error(error);
     }
 });
 
 
-/* ROTATE TO LANDSCAPE */
+// ROTATE SCREEN
 
 rotateButton.addEventListener("click", async () => {
     if (!fullscreenReady || !document.fullscreenElement) {
@@ -94,10 +84,6 @@ rotateButton.addEventListener("click", async () => {
     }
 
     try {
-        if (!screen.orientation?.lock) {
-            throw new Error("Rotation locking is not supported.");
-        }
-
         await screen.orientation.lock("landscape");
 
         rotationReady = true;
@@ -112,45 +98,16 @@ rotateButton.addEventListener("click", async () => {
 
     } catch (error) {
         statusMessage.textContent =
-            "Could not lock rotation. Please enable automatic rotation and turn your phone sideways.";
+            "Please enable auto-rotate and turn your phone sideways.";
 
-        console.error("Rotation error:", error);
+        console.error(error);
     }
 });
 
 
-/* RESET DIALOGUE */
+// SHOW CURRENT DIALOGUE
 
-function resetDialogue() {
-    dialogueIndex = 0;
-
-    dialogueBox.classList.add("hidden");
-
-    speakerName.textContent = "";
-    dialogueText.textContent = "";
-}
-
-
-/* START GAME */
-
-startGameButton.addEventListener("click", () => {
-    resetDialogue();
-
-    mainMenu.classList.add("hidden");
-    gameScene.classList.remove("hidden");
-});
-
-
-/* DIALOGUE SYSTEM */
-
-gameScene.addEventListener("click", (event) => {
-
-    // Ignore clicks on the exit button
-    if (event.target.closest("#gameExitButton")) {
-        return;
-    }
-
-    // Hide dialogue when the scene ends
+function showDialogue() {
     if (dialogueIndex >= dialogue.length) {
         dialogueBox.classList.add("hidden");
         return;
@@ -158,24 +115,57 @@ gameScene.addEventListener("click", (event) => {
 
     const current = dialogue[dialogueIndex];
 
-    // Show character dialogue
-    if (current.type === "speech") {
-        speakerName.textContent = current.name;
-        dialogueText.textContent = current.text;
+    speakerName.textContent = current.name;
+    dialogueText.textContent = current.text;
 
-        dialogueBox.classList.remove("hidden");
-    }
+    dialogueBox.classList.remove("hidden");
+}
 
-    // Hide dialogue during actions
-    else if (current.type === "action") {
-        dialogueBox.classList.add("hidden");
-    }
 
-    dialogueIndex++;
+// START GAME
+
+startGameButton.addEventListener("click", () => {
+    dialogueIndex = 0;
+
+    mainMenu.classList.add("hidden");
+    gameScene.classList.remove("hidden");
+
+    // Show Rose's first sentence immediately
+    showDialogue();
 });
 
 
-/* RETURN TO MAIN MENU */
+// ADVANCE DIALOGUE
+
+gameScene.addEventListener("click", (event) => {
+
+    // Ignore the exit button
+    if (event.target.closest("#gameExitButton")) {
+        return;
+    }
+
+    // Stop once all dialogue is finished
+    if (dialogueIndex >= dialogue.length) {
+        return;
+    }
+
+    dialogueIndex++;
+    showDialogue();
+});
+
+
+// RESET DIALOGUE
+
+function resetDialogue() {
+    dialogueIndex = 0;
+
+    dialogueBox.classList.add("hidden");
+    speakerName.textContent = "";
+    dialogueText.textContent = "";
+}
+
+
+// RETURN TO MAIN MENU
 
 gameExitButton.addEventListener("click", () => {
     resetDialogue();
@@ -185,7 +175,7 @@ gameExitButton.addEventListener("click", () => {
 });
 
 
-/* EXIT GAME */
+// EXIT GAME
 
 exitButton.addEventListener("click", async () => {
     try {
@@ -198,7 +188,7 @@ exitButton.addEventListener("click", async () => {
         }
 
     } catch (error) {
-        console.error("Exit error:", error);
+        console.error(error);
     }
 
     fullscreenReady = false;
