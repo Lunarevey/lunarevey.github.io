@@ -1,4 +1,45 @@
 
+/* CUSTOM FONTS */
+
+@font-face {
+    font-family: "Kingstone";
+    src: url("../assets/fonts/KingstoneDemoRegular-G3n5G.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "BlackBird";
+    src: url("../assets/fonts/BlackBirdDemoRegular-8MA8g.ttf") format("truetype");
+    font-display: swap;
+}
+
+
+/* COLOUR PALETTE */
+
+:root {
+    --dialogue-background: #fff8f1;
+    --dialogue-text: #392719;
+    --dialogue-border: #a78365;
+
+    --name-background: #79543b;
+    --name-text: #f2d5a8;
+    --name-border: #c5a17c;
+}
+
+
+/* DARK DIALOGUE THEME */
+
+#dialogueBox.dark {
+    --dialogue-background: #392719;
+    --dialogue-text: #fff1dc;
+    --dialogue-border: #a78365;
+
+    --name-background: #f2d5a8;
+    --name-text: #392719;
+    --name-border: #79543b;
+}
+
+
 /* GENERAL SETTINGS */
 
 * {
@@ -262,11 +303,11 @@ h2 {
     width: 90%;
     height: 27%;
 
-    background: #fff8f1;
-    border: 2px solid #9b7887;
+    background: var(--dialogue-background);
+    border: 2px solid var(--dialogue-border);
     border-radius: 12px;
 
-    box-shadow: 0 4px 15px rgba(45, 25, 40, 0.25);
+    box-shadow: 0 4px 15px rgba(45, 25, 15, 0.3);
 
     z-index: 100;
     pointer-events: none;
@@ -289,20 +330,21 @@ h2 {
     height: auto;
     padding: 5px 20px;
 
-    background: #775366;
-    color: #fff8f1;
+    background: var(--name-background);
+    color: var(--name-text);
 
-    border: 1px solid #b99aaa;
+    border: 1px solid var(--name-border);
     border-radius: 7px;
 
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(16px, 2.8vw, 24px);
-    font-style: italic;
-    font-weight: bold;
+    font-family: "Kingstone", Georgia, serif;
+    font-size: clamp(20px, 3.5vw, 32px);
+    font-style: normal;
+    font-weight: normal;
     letter-spacing: 1px;
 
     text-align: center;
     text-shadow: none;
+    line-height: 1.2;
 }
 
 
@@ -310,19 +352,21 @@ h2 {
 
 #dialogueText {
     position: absolute;
-    top: 22%;
+    top: 25%;
     left: 4%;
 
     width: 92%;
-    height: 70%;
+    height: 68%;
 
-    color: #392d38;
+    color: var(--dialogue-text);
 
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(15px, 2.7vw, 24px);
+    font-family: "BlackBird", Georgia, serif;
+    font-size: clamp(17px, 3vw, 26px);
+    font-weight: normal;
     line-height: 1.4;
 
     text-align: left;
+    overflow-y: auto;
 }
 
 
@@ -343,5 +387,23 @@ h2 {
     #roseSprite {
         height: 90%;
         max-width: 45%;
+    }
+}
+
+
+/* SMALL LANDSCAPE SCREENS */
+
+@media (orientation: landscape) and (max-height: 450px) {
+
+    #speakerName {
+        top: -19px;
+        font-size: 20px;
+        padding: 3px 14px;
+    }
+
+    #dialogueText {
+        top: 24%;
+        font-size: 17px;
+        line-height: 1.3;
     }
 }
