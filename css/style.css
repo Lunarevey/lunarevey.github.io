@@ -264,3 +264,43 @@ h2 {
         max-width: 45%;
     }
 }
+/* DIALOGUE BOX */
+
+#dialogueBox {
+    position: absolute;
+    bottom: 2%;
+    left: 5%;
+    width: 90%;
+    height: 32%;
+
+    background-image: url("../assets/images/ui/dialogue-box.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+#speakerName {
+    position: absolute;
+    top: 4%;
+    left: 7%;
+    width: 24%;
+
+    text-align: center;
+    color: white;
+    font-size: clamp(12px, 2vw, 22px);
+    font-weight: bold;
+}
+
+#dialogueText {
+    position: absolute;
+    top: 30%;
+    left: 6%;
+    width: 88%;
+    height: 60%;
+
+    color: #38291f;
+    font-size: clamp(14px, 2.5vw, 24px);
+    line-height: 1.4;
+}
