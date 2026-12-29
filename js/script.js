@@ -17,9 +17,29 @@ const dialogueBox = document.getElementById("dialogueBox");
 const speakerName = document.getElementById("speakerName");
 const dialogueText = document.getElementById("dialogueText");
 
+const roseSprite = document.getElementById("roseSprite");
+
 let fullscreenReady = false;
 let rotationReady = false;
 let dialogueIndex = 0;
+let currentSprite = null;
+let hopAnimation = null;
+
+
+// ROSE SPRITES
+
+// Keep the original sprite path from the HTML.
+const neutralSprite = roseSprite.src;
+
+// Find the wink sprite in the same folder.
+const winkSprite = new URL(
+    "rose-wink.png",
+    neutralSprite
+).href;
+
+// Preload the wink sprite.
+const preloadWink = new Image();
+preloadWink.src = winkSprite;
 
 
 // DIALOGUE SCRIPT
@@ -27,13 +47,66 @@ let dialogueIndex = 0;
 const dialogue = [
     {
         name: "Rose",
-        text: "Hewo there Mr/Mrs beta tester!"
+        text: "Hewo there Mr/Mrs beta tester!",
+        sprite: neutralSprite
     },
     {
         name: "Rose",
-        text: "we are still in the very first page of this website so don't worry!!!"
+        text: "we are still in the very first page of this website so don't worry!!!",
+        sprite: winkSprite
     }
 ];
+
+
+// SPRITE HOP ANIMATION
+
+function changeSprite(newSprite, animate = true) {
+
+    // Don't jump if the sprite hasn't changed.
+    if (currentSprite === newSprite) {
+        return;
+    }
+
+    roseSprite.src = newSprite;
+    currentSprite = newSprite;
+
+    // Cancel any previous jump.
+    if (hopAnimation) {
+        hopAnimation.cancel();
+        hopAnimation = null;
+    }
+
+    // Respect reduced-motion preferences.
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (animate && !reducedMotion) {
+
+        hopAnimation = roseSprite.animate(
+            [
+                {
+                    transform: "translate(-50%, 0)"
+                },
+                {
+                    transform: "translate(-50%, -12px)",
+                    offset: 0.35
+                },
+                {
+                    transform: "translate(-50%, -4px)",
+                    offset: 0.65
+                },
+                {
+                    transform: "translate(-50%, 0)"
+                }
+            ],
+            {
+                duration: 300,
+                easing: "ease-out"
+            }
+        );
+    }
+}
 
 
 // CHECK WELCOME SCREEN
@@ -108,6 +181,7 @@ rotateButton.addEventListener("click", async () => {
 // SHOW CURRENT DIALOGUE
 
 function showDialogue() {
+
     if (dialogueIndex >= dialogue.length) {
         dialogueBox.classList.add("hidden");
         return;
@@ -118,6 +192,9 @@ function showDialogue() {
     speakerName.textContent = current.name;
     dialogueText.textContent = current.text;
 
+    // Change expression with a little hop.
+    changeSprite(current.sprite);
+
     dialogueBox.classList.remove("hidden");
 }
 
@@ -127,10 +204,12 @@ function showDialogue() {
 startGameButton.addEventListener("click", () => {
     dialogueIndex = 0;
 
+    // Reset Rose to her neutral expression.
+    changeSprite(neutralSprite, false);
+
     mainMenu.classList.add("hidden");
     gameScene.classList.remove("hidden");
 
-    // Show Rose's first sentence immediately
     showDialogue();
 });
 
@@ -139,17 +218,18 @@ startGameButton.addEventListener("click", () => {
 
 gameScene.addEventListener("click", (event) => {
 
-    // Ignore the exit button
+    // Ignore the exit button.
     if (event.target.closest("#gameExitButton")) {
         return;
     }
 
-    // Stop once all dialogue is finished
+    // Stop once all dialogue is finished.
     if (dialogueIndex >= dialogue.length) {
         return;
     }
 
     dialogueIndex++;
+
     showDialogue();
 });
 
@@ -162,6 +242,8 @@ function resetDialogue() {
     dialogueBox.classList.add("hidden");
     speakerName.textContent = "";
     dialogueText.textContent = "";
+
+    changeSprite(neutralSprite, false);
 }
 
 
