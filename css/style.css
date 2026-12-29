@@ -407,3 +407,14 @@ h2 {
         line-height: 1.3;
     }
 }
+/* REMOVE BLUE TAP HIGHLIGHT */
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+#gameScene,
+#dialogueBox,
+#roseSprite {
+    -webkit-tap-highlight-color: transparent;
+}
